@@ -47,11 +47,11 @@ your-skill-name/
 ## Hard rules
 
 - The file must be named exactly `SKILL.md`. Case-sensitive, no variations.
-- The folder name must be kebab-case: `notion-project-setup`. No spaces, underscores, or capitals.
+- The folder name must be kebab-case and must match `name`: `notion-project-setup`. No spaces, underscores, or capitals.
 - No `README.md` inside the Skill folder. Documentation goes in SKILL.md or `references/`. A repo-level README for human visitors is fine and separate.
 - `name`: max 64 chars, lowercase letters/numbers/hyphens only. Cannot contain "claude" or "anthropic" (reserved).
 - `description`: non-empty, max 1024 chars.
-- No XML angle brackets (`<` `>`) anywhere in the frontmatter — it lands in the system prompt, so this is an injection guard.
+- No XML tags in `name` or `description` — it lands in the system prompt, so this is an injection guard.
 
 ## Frontmatter
 
@@ -126,15 +126,15 @@ Rules that hold up in practice:
 - Put critical instructions at the top. Buried rules get skipped.
 - Replace ambiguous language with explicit checks. "CRITICAL: before calling `create_project`, verify name is non-empty, one team member assigned, start date not in the past."
 - For validations that must not fail, bundle a script instead of trusting prose.
-- Keep SKILL.md under ~5,000 words. Push everything else into `references/` and link it.
+- Keep the SKILL.md body under 500 lines (about 5k tokens). Push everything else into `references/` and link it.
 - Skills compose — assume other Skills are loaded alongside yours.
 
 ## Where Skills live
 
 | Surface | How to install | Sharing scope |
 |---|---|---|
-| Claude Code | `~/.claude/skills/` (personal) or `.claude/skills/` (project) | Personal, project, or via plugins |
-| claude.ai | Settings → Capabilities → Skills, upload a zip | Per user; admins can deploy org-wide |
+| Claude Code | `~/.claude/skills/` (personal) or `.claude/skills/` (project); invoke directly with `/skill-name`; `.claude/commands/` files were merged into skills | Personal, project, or via plugins |
+| claude.ai | Customize → Skills, upload a ZIP | Per user; admins can deploy org-wide |
 | Claude API | `/v1/skills` endpoints, referenced in `container.skills` | Workspace-wide |
 
 Skills do not sync across surfaces. Upload separately to each.
@@ -181,7 +181,7 @@ Audit every bundled file — SKILL.md, scripts, assets — for network calls or 
 
 **Before you start:** 2–3 concrete use cases identified · tools identified · folder structure planned.
 
-**During development:** kebab-case folder · `SKILL.md` spelled exactly · `---` delimiters present · `name` kebab-case · `description` covers what *and* when · no `<` `>` · instructions actionable · error handling included · examples provided · references linked.
+**During development:** kebab-case folder · `SKILL.md` spelled exactly · `---` delimiters present · `name` kebab-case · `description` covers what *and* when · no XML tags in `name`/`description` · instructions actionable · error handling included · examples provided · references linked.
 
 **Before shipping:** triggers on obvious asks · triggers on paraphrases · stays quiet on unrelated asks · functional tests pass · tool integration works.
 
