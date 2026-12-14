@@ -1,7 +1,7 @@
 ---
 name: example-skill
 description: This is a demonstration skill for my class about agent skills for productivity and all it does is fetches from anthropic's resources
-and gives a clear explanation of what a Skill is as a simple html website. 
+  and gives a clear explanation of what a Skill is as a simple html website. 
 ---
 
 # Step 1

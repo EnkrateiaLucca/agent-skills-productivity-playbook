@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working with Agent Skills Cheatsheet</title>
+<style>
+  /* Print-first, A4, built on the pdf-handout modular layout */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page {
+    size: A4; margin: 12mm 13mm;
+    @bottom-right { content: "Working with Agent Skills cheatsheet · " counter(page) " / " counter(pages);
+      font-family: Helvetica, Arial, sans-serif; font-size: 7pt; color: #777; }
+  }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 9pt; line-height: 1.42; color: #000; }
+  @media screen { body { max-width: 210mm; margin: 0 auto; padding: 12mm; } }
+  header { border-bottom: 3px solid #000; padding-bottom: 6pt; margin-bottom: 8pt; }
+  .kicker { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2pt; color: #555; }
+  h1 { font-size: 17pt; line-height: 1.2; }
+  .sub { font-size: 9pt; color: #333; }
+  h2 { background: #000; color: #fff; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.8pt;
+       padding: 4pt 7pt; margin: 10pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 9.5pt; border-bottom: 1px solid #bbb; padding-bottom: 2pt; margin-bottom: 4pt; }
+  .row { display: flex; gap: 7pt; margin-bottom: 7pt; }
+  .card { flex: 1; border: 1.2px solid #000; padding: 6pt 8pt; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; break-inside: avoid; }
+  th { text-align: left; background: #eee; font-size: 8pt; }
+  th, td { border: 1px solid #999; padding: 3pt 5pt; vertical-align: top; }
+  ul, ol { padding-left: 13pt; }
+  li { margin-bottom: 1.5pt; }
+  code, pre { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 7.8pt; }
+  pre { background: #f2f2f2; padding: 5pt 6pt; white-space: pre-wrap; overflow-wrap: break-word; }
+  .page { break-before: page; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Course cheatsheet · O'Reilly live training · Lucas Soares</div>
+  <h1>Working with Agent Skills: A Hands-On Productivity Playbook</h1>
+  <div class="sub">Ten patterns, one week</div>
+</header>
+
+<h2>The ten patterns</h2>
+<table>
+  <tr><th>Day</th><th>Pattern</th><th>The move</th></tr>
+  <tr><td rowspan="2">Monday</td><td><b>1 · Brain dumping</b></td><td>Unstructured speech in. A file on disk out.</td></tr>
+  <tr><td><b>2 · The single high-leverage artifact</b></td><td>Hand-edit one document. Regenerate tickets, emails and briefs from it.</td></tr>
+  <tr><td>Tuesday</td><td><b>3 · Composability</b></td><td>Run a skill. Read its output. Pass it on.</td></tr>
+  <tr><td rowspan="3">Wednesday</td><td><b>4 · Reactive brain-dumping</b></td><td>Show the prototype → record the reaction → update the spec.</td></tr>
+  <tr><td><b>5 · Surfacing the priors</b></td><td>Start from the new request and go back to the old research, calls and notes.</td></tr>
+  <tr><td><b>6 · Structured note-OS</b></td><td>Drop a source into the inbox folder. The agent files it and cross-links it.</td></tr>
+  <tr><td rowspan="2">Thursday</td><td><b>7 · Hoarding what you know how to do</b></td><td>Save the workflows worth keeping.</td></tr>
+  <tr><td><b>8 · Specs as the locus of refinement</b></td><td>Put the correction in the spec. Regenerate the output.</td></tr>
+  <tr><td rowspan="2">Friday</td><td><b>9 · Intermediary artifacts</b></td><td>Markdown is the substrate. One HTML file, built for one decision, is the lens.</td></tr>
+  <tr><td><b>10 · Session-persisting status files</b></td><td>A handoff file carries the context to the next session.</td></tr>
+</table>
+
+<h2>Which one, when</h2>
+<table>
+  <tr><th></th><th>Use it when</th><th>If you pick wrong</th></tr>
+  <tr><td><b>Prompt</b></td><td>You will do it once</td><td>You retype it forever</td></tr>
+  <tr><td><b>SKILL.md</b></td><td>It has steps and makes a file</td><td>A folder nobody opens</td></tr>
+  <tr><td><b>Memory file</b></td><td>It is true every session</td><td>Context bloat</td></tr>
+  <tr><td><b>Connector</b></td><td>The data lives elsewhere</td><td>Setup you never use</td></tr>
+  <tr><td><b>Subagent</b></td><td>It is slow and independent</td><td>Coordination overhead</td></tr>
+</table>
+
+<div class="row" style="margin-top:9pt">
+  <div class="card"><h3>Three signals to freeze a workflow</h3>
+    <ol><li>You have pasted it more than twice</li><li>It has more than one step</li><li>It should produce a file rather than a reply</li></ol></div>
+  <div class="card"><h3>What goes in a handoff file</h3>
+    <ul><li>What I was working on</li><li>What changed, as links to the live files</li><li>What did not work</li><li>What comes next</li></ul></div>
+</div>
+<div class="card"><h3>Five ways this goes wrong</h3>
+  <ol><li>The mega-skill, one folder doing everything badly</li><li>Hand-correcting output, which reproduces the same mistake tomorrow</li><li>Reporting slop, where volume gets mistaken for insight</li><li>Trusting the score over your gut while the model grades its own homework</li><li>Downloading skills from strangers, which is arbitrary instructions running in your session</li></ol></div>
+
+<h2 class="page">Build a skill</h2>
+<div class="row">
+  <div class="card"><h3>Folder</h3>
+<pre>meeting-to-tasks/
+├── SKILL.md      # required
+├── scripts/      # optional, code to run
+├── references/   # optional, docs to read
+└── assets/       # optional, templates</pre></div>
+  <div class="card"><h3>SKILL.md</h3>
+<pre>---
+name: meeting-to-tasks
+description: Turn a meeting recording into
+  filed notes and tasks. Use when the user
+  asks to "process my meeting".
+---
+
+1. Transcribe the recording
+2. Extract decisions, owners, deadlines
+3. Write the note to the project folder
+4. Push open items to the task manager</pre></div>
+</div>
+
+<h2>Progressive disclosure</h2>
+<table>
+  <tr><th>Level</th><th>What loads</th><th>When</th><th>Cost</th></tr>
+  <tr><td>1</td><td><code>name</code> + <code>description</code></td><td>Always, at startup</td><td>~100 tokens per skill</td></tr>
+  <tr><td>2</td><td>The SKILL.md body</td><td>When the skill triggers</td><td>Under ~5k tokens</td></tr>
+  <tr><td>3</td><td><code>references/</code>, <code>scripts/</code>, <code>assets/</code></td><td>When the agent reads or runs them</td><td>Zero until used</td></tr>
+</table>
+
+<div class="row" style="margin-top:9pt">
+  <div class="card"><h3>Hard rules</h3>
+    <ul><li>The file is named exactly <code>SKILL.md</code></li><li>The folder name is kebab-case and matches <code>name</code></li><li><code>name</code>: up to 64 characters, lowercase letters, numbers and hyphens; no "claude" or "anthropic"</li><li><code>description</code>: not empty, up to 1024 characters</li><li>No XML tags in <code>name</code> or <code>description</code></li><li>Keep the body under 500 lines; move the rest to <code>references/</code></li></ul></div>
+  <div class="card"><h3>Write the description first</h3>
+    <p>It is the only thing the agent sees before it decides to load the skill.</p>
+    <p style="margin:4pt 0"><b>What it does + when to use it + trigger phrases</b></p>
+    <ul><li>Use the words people actually say</li><li>Name the file types</li><li>Never triggers? Add trigger phrases</li><li>Triggers on everything? Narrow the scope</li></ul></div>
+</div>
+
+<h2>Where skills live</h2>
+<table>
+  <tr><th>Surface</th><th>How to install</th></tr>
+  <tr><td><b>Claude Code</b></td><td><code>~/.claude/skills/</code> (personal) or <code>.claude/skills/</code> (project); run one directly with <code>/skill-name</code></td></tr>
+  <tr><td><b>claude.ai</b></td><td>Customize → Skills, upload a ZIP</td></tr>
+  <tr><td><b>Claude API</b></td><td><code>/v1/skills</code>, referenced in <code>container.skills</code></td></tr>
+</table>
+
+<div class="row" style="margin-top:9pt">
+  <div class="card"><h3>Test it</h3>
+    <ol><li><b>Triggering:</b> fires on obvious asks and paraphrases, stays quiet on unrelated ones</li><li><b>Function:</b> correct outputs, error paths, edge cases</li><li><b>Baseline:</b> the same task with and without the skill</li></ol></div>
+  <div class="card"><h3>Start Monday</h3>
+    <p>One memo. One folder. Pick the thing you pasted three times this month.</p>
+    <p style="margin-top:4pt">Course files: <code>github.com/EnkrateiaLucca/agent-skills-productivity-playbook</code></p></div>
+</div>
+</body>
+</html>

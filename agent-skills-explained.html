@@ -161,11 +161,11 @@ footer a{color:var(--accent)}
   <h2 data-n="04">Hard rules</h2>
   <ul>
     <li>The file is named exactly <code>SKILL.md</code>. Case-sensitive, no variations.</li>
-    <li>Folder name in kebab-case: <code>notion-project-setup</code>. No spaces, underscores, or capitals.</li>
+    <li>Folder name in kebab-case and must match <code>name</code>: <code>notion-project-setup</code>. No spaces, underscores, or capitals.</li>
     <li>No <code>README.md</code> inside the Skill folder. Docs go in SKILL.md or <code>references/</code>. A repo-level README for human visitors is separate and fine.</li>
     <li><code>name</code>: max 64 chars, lowercase letters, numbers, hyphens. Cannot contain "claude" or "anthropic" — reserved.</li>
     <li><code>description</code>: non-empty, max 1024 chars.</li>
-    <li>No XML angle brackets anywhere in the frontmatter. It lands in the system prompt, so this is an injection guard.</li>
+    <li>No XML tags in <code>name</code> or <code>description</code>. It lands in the system prompt, so this is an injection guard.</li>
   </ul>
 </section>
 
@@ -230,7 +230,7 @@ Error: [message] → Cause: [why] → Solution: [fix]</code></pre>
     <li>Put critical instructions at the top. Buried rules get skipped.</li>
     <li>Replace ambiguous language with explicit checks: <em>"CRITICAL: before calling <code>create_project</code>, verify name is non-empty, one team member assigned, start date not in the past."</em></li>
     <li>For validations that must not fail, bundle a script instead of trusting prose.</li>
-    <li>Keep SKILL.md under ~5,000 words. Push the rest into <code>references/</code> and link it.</li>
+    <li>Keep the SKILL.md body under 500 lines (about 5k tokens). Push the rest into <code>references/</code> and link it.</li>
     <li>Skills compose. Assume others are loaded alongside yours.</li>
   </ul>
 </section>
@@ -239,8 +239,8 @@ Error: [message] → Cause: [why] → Solution: [fix]</code></pre>
   <h2 data-n="07">Where Skills live</h2>
   <table>
     <tr><th>Surface</th><th>How to install</th><th>Sharing scope</th></tr>
-    <tr><td>Claude Code</td><td><code>~/.claude/skills/</code> (personal) or <code>.claude/skills/</code> (project)</td><td>Personal, project, or via plugins</td></tr>
-    <tr><td>claude.ai</td><td>Settings → Capabilities → Skills, upload a zip</td><td>Per user; admins can deploy org-wide</td></tr>
+    <tr><td>Claude Code</td><td><code>~/.claude/skills/</code> (personal) or <code>.claude/skills/</code> (project); invoke directly with <code>/skill-name</code>; <code>.claude/commands/</code> files were merged into skills</td><td>Personal, project, or via plugins</td></tr>
+    <tr><td>claude.ai</td><td>Customize → Skills, upload a ZIP</td><td>Per user; admins can deploy org-wide</td></tr>
     <tr><td>Claude API</td><td><code>/v1/skills</code>, referenced in <code>container.skills</code></td><td>Workspace-wide</td></tr>
   </table>
   <div class="note">Skills do not sync across surfaces. Upload separately to each one you want them on.</div>
@@ -300,7 +300,7 @@ Error: [message] → Cause: [why] → Solution: [fix]</code></pre>
     <label><input type="checkbox">YAML has <code>---</code> delimiters</label>
     <label><input type="checkbox"><code>name</code> kebab-case, no reserved words</label>
     <label><input type="checkbox"><code>description</code> covers what <em>and</em> when</label>
-    <label><input type="checkbox">No angle brackets anywhere</label>
+    <label><input type="checkbox">No XML tags in <code>name</code> or <code>description</code></label>
     <label><input type="checkbox">Instructions clear and actionable</label>
     <label><input type="checkbox">Error handling included</label>
     <label><input type="checkbox">Examples provided</label>
@@ -368,7 +368,7 @@ function lint(){
   /claude|anthropic/i.test(n) ? no('name contains a reserved word (claude / anthropic)') : ok('no reserved words in name');
   d ? ok('description is non-empty') : no('description is required');
   d.length<=1024 ? ok(`description ${d.length}/1024 chars`) : no(`description is ${d.length} chars, max 1024`);
-  /[<>]/.test(n+d) ? no('angle brackets are forbidden in frontmatter') : ok('no angle brackets');
+  /[<>]/.test(n+d) ? no('XML tags are not allowed in name or description') : ok('no angle brackets');
   TRIGGER.test(d) ? ok('states WHEN to use it') : no('no trigger condition — add "Use when the user…"');
   d.split(/\s+/).length>=12 ? ok('detailed enough to route on') : no('too short; name the tasks and phrases users would say');
   /"[^"]+"|'[^']+'|\.\w{2,4}\b/.test(d) ? ok('includes quoted phrases or file types') : no('add literal trigger phrases in quotes, or file extensions');
